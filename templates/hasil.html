@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#eef2f7; }
+        .box { width:360px; margin:80px auto; background:#fff; padding:24px; border-radius:8px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+        .ok { color:#15803d; } .no { color:#b91c1c; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        {% if status == 'berhasil' %}
+            <h2 class="ok">Login Berhasil</h2>
+            <p>Selamat datang, <b>{{ username }}</b>!</p>
+        {% else %}
+            <h2 class="no">Login Gagal</h2>
+            <p>Username atau password salah.</p>
+        {% endif %}
+        <a href="{{ url_for('index') }}">Kembali</a>
+    </div>
+</body>
+</html>
